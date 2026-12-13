@@ -117,6 +117,8 @@ CREATE TABLE IF NOT EXISTS passages (
     PRIMARY KEY (speech_id, idx)
 );
 CREATE INDEX IF NOT EXISTS idx_passage_topic ON passages (topic_id);
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS name TEXT;   -- readable name from data/manual/topic_names.csv
+ALTER TABLE topics ADD COLUMN IF NOT EXISTS kind TEXT;   -- policy / procedural
 
 CREATE INDEX IF NOT EXISTS idx_debates_date ON debates (debate_date);
 CREATE INDEX IF NOT EXISTS idx_debates_type ON debates (debate_type);

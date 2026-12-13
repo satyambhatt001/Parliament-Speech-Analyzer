@@ -1,0 +1,55 @@
+topic_id,name,kind,check_words
+0,Railways,policy,railway|रेलवे|train
+1,Agriculture and farmers,policy,किसानों|कृषि|फसल
+2,Economy and fiscal policy,policy,gdp|fiscal|deficit
+3,Sports and Khelo India,policy,sports|खेल|खिलाड़ियों
+4,Tourism and heritage,policy,tourism|पर्यटन|heritage
+5,Water and rivers,policy,पानी|river|नदी
+6,Climate and energy,policy,climate|जलवायु|carbon
+7,Schools and education policy,policy,विश्वविद्यालय|शिक्षा नीति|schools
+8,Steel plants and special category status,policy,steel|special category|finance commission
+9,Women's reservation,policy,आरक्षण|women reservation|नारी शक्ति
+10,COVID-19 and vaccination,policy,vaccine|वैक्सीन|covid
+11,Names and thanks,procedural,राम|kumar|मोदी
+12,Hospitals and health care,policy,मेडिकल कॉलेज|अस्पताल|आयुष्मान
+13,Scheduled castes and tribes,policy,tribes|scheduled|castes
+14,Judiciary and high courts,policy,judges|judiciary|high court
+15,President's address,procedural,राष्ट्रपति|अभिभाषण|president
+16,Insolvency and bankruptcy,policy,insolvency|bankruptcy|creditors
+17,Sanskrit and languages,policy,sanskrit|संस्कृत|languages
+18,Taxes and chit funds (Hindi),policy,टैक्स|जीएसटी|चिट
+19,President's address (2),procedural,राष्ट्रपति|अभिभाषण|महामहिम
+20,Civil aviation,policy,aviation|airport|एयरपोर्ट
+21,Sexual offences and POCSO,policy,pocso|sexual|offences
+22,Supreme Court and justice,policy,सुप्रीम कोर्ट|न्याय|जज
+23,Medical education (NMC),policy,medical commission|nmc|medicine
+24,Wildlife and forests,policy,wildlife|forest|species
+25,Freedom struggle and history,policy,गांधी|jallianwala|नेहरू
+26,Drug abuse,policy,drug|ड्रग्स|नशे
+27,SC/ST scholarships and funds,policy,scholarship|sc|allocation
+28,Labour codes and wages,policy,wages|श्रम|code
+29,Shipping and maritime,policy,ship|piracy|recycling
+30,"Jammu, Kashmir and Ladakh",policy,ladakh|kashmir|jammu
+31,Abortion law (MTP),policy,pregnancy|termination|weeks
+32,Criminal investigation,policy,criminal|investigation|accused
+33,Bill procedure and committees,procedural,स्टैंडिंग कमेटी|इंट्रोड्यूस|बिल
+34,SPG and police security,policy,एसपीजी|पुलिस|सुरक्षा
+35,Elections and compulsory voting,policy,मतदान|voting|वोट
+36,Central universities and institutes,policy,university|institutes|national importance
+37,Terrorism and NIA,policy,terrorism|nia|आतंकवाद
+38,Doctors and medical councils,policy,डॉक्टर|हेल्थ|काउंसिल
+39,Self-help groups and rural credit,policy,स्वयं सहायता|ऋण|ग्रामीण
+40,Dam safety,policy,dam|dams|बांध
+41,Surrogacy,policy,surrogacy|surrogate|reproductive
+42,Right to Information,policy,rti|information commission|commissioners
+43,Dentists and dental education,policy,dentists|oral|teeth
+44,Workers and minimum wages (Hindi),policy,वर्कर्स|मिनिमम|वेज
+45,Amendment wording,procedural,page|line|substitute
+46,GST compensation,policy,gst|compensation|cess
+47,Religion and philosophy,policy,धर्म|ईश्वर|पुस्तक
+48,Unemployment,policy,unemployment|बेरोजगारी|unemployed
+49,Pharmaceutical education,policy,pharmaceutical|pharma|niper
+50,Consumer protection,policy,consumer|advertisements|misleading
+51,Inter-state water disputes,policy,tribunal|disputes|inter-state
+52,Weapons of mass destruction,policy,weapons|nuclear|proliferation
+53,Judges' salaries and pensions,policy,judges|pension|salaries

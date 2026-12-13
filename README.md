@@ -52,6 +52,9 @@ python -m src.ingest.fetch_texts data/raw/ls17_debates.jsonl --types bills      
 python -m src.nlp.topics embed     # passages + multilingual embeddings (cached in data/models/)
 python -m src.nlp.topics fit       # BERTopic -> topics, passages tables; charts in data/models/
 
+# 9. Findings: name the topics, compare parties, states, years, women and men MPs
+python -m src.analysis.findings    # writes data/findings/summary.md and CSVs
+
 # Tests
 python -m pytest -q
 ```
@@ -73,7 +76,14 @@ Three details that matter for Hindi:
   with Hindi, English and parliamentary-procedure stop words.
 - Topic labels take top words from both scripts, so neither language hides the other.
 
-Each speech gets the topic that most of its words fall in. `data/models/topic_words.html`
+Each speech gets the topic that most of its words fall in.
+
+`src/analysis/findings.py` gives topics readable names from `data/manual/topic_names.csv` (with
+check words, so a refitted model is never mislabelled), sets aside procedural topics, and
+compares groups by **lift**: a party's share of its words on a topic divided by the whole
+House's share. Groups under 50,000 words are skipped so a handful of speeches can't produce
+chance results. Output: `data/findings/summary.md` plus CSVs for parties, states, years and
+gender. `data/models/topic_words.html`
 and `topic_map.html` are interactive charts of the result.
 
 ### Speech text (Phase 3)
