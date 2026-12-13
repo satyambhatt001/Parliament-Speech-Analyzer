@@ -1,0 +1,306 @@
+{
+ "_embedded": {
+  "searchResult": {
+   "_embedded": {
+    "objects": [
+     {
+      "_embedded": {
+       "indexableObject": {
+        "id": "28988d5c-a841-465c-8801-c31b71b617b5",
+        "uuid": "28988d5c-a841-465c-8801-c31b71b617b5",
+        "name": "General discussion on the Union  Budget 2020-21 (Discussion not concluded).",
+        "handle": "123456789/397805",
+        "metadata": {
+         "dc.contributor.members": [
+          {
+           "value": "A. Ganeshamurthi",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "A. M. Ariff",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Supriya Sule",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Hema Malini",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          },
+          {
+           "value": "P.P. Chaudhary",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 4
+          },
+          {
+           "value": "T. Sumathy (A) Thamizhachi Thangapandian",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 5
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2020-02-10",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.loksabhanumber": [
+          {
+           "value": "17",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.sessionnumber": [
+          {
+           "value": "III",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "https://elibrary.sansad.in/handle/123456789/397805",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "General discussion on the Union  Budget 2020-21 (Discussion not concluded).",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Part 2(Other than Questions And Answers)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type.debate": [
+          {
+           "value": "BUDGET (GENERAL)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.keyword": [
+          {
+           "value": "Agriculture",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Fiscal Deficit",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Goods and Services Tax (GST)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Minimum Support  Prices (MSP)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.language.iso": [
+          {
+           "value": "Original",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ]
+        },
+        "lastModified": "2025-04-01T12:11:55.851+00:00",
+        "type": "item"
+       }
+      }
+     },
+     {
+      "_embedded": {
+       "indexableObject": {
+        "id": "334951c6-0e63-4493-88f2-43e72bb4ce6d",
+        "uuid": "334951c6-0e63-4493-88f2-43e72bb4ce6d",
+        "name": "Discussion regarding Bhopal Gas Tragedy.",
+        "handle": "123456789/430229",
+        "metadata": {
+         "dc.contributor.members": [
+          {
+           "value": "Basudeb Acharia",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "P. Chidambaram",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Sushma Swaraj",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          },
+          {
+           "value": "Mulayam Singh Yadav",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 3
+          }
+         ],
+         "dc.date.issued": [
+          {
+           "value": "2010-08-11",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.loksabhanumber": [
+          {
+           "value": "15",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.sessionnumber": [
+          {
+           "value": "V",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.uri": [
+          {
+           "value": "https://elibrary.sansad.in/handle/123456789/430229",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.title": [
+          {
+           "value": "Discussion regarding Bhopal Gas Tragedy.",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type": [
+          {
+           "value": "Part 2(Other than Questions And Answers)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.type.debate": [
+          {
+           "value": "SHORT DURATION DISCUSSIONS (RULE-193)",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          }
+         ],
+         "dc.identifier.keyword": [
+          {
+           "value": "Bhopal Gas Tragedy",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 0
+          },
+          {
+           "value": "Union Carbide",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 1
+          },
+          {
+           "value": "Victims",
+           "language": "",
+           "authority": null,
+           "confidence": -1,
+           "place": 2
+          }
+         ]
+        },
+        "lastModified": "2025-04-01T12:11:55.851+00:00",
+        "type": "item"
+       }
+      }
+     }
+    ]
+   },
+   "page": {
+    "number": 0,
+    "size": 2,
+    "totalPages": 1,
+    "totalElements": 2
+   }
+  }
+ }
+}

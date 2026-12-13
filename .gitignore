@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.pytest_cache/
+.venv/
+data/raw/
+data/pdfs/
+data/text/
+*.zip
