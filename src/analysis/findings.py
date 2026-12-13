@@ -31,7 +31,7 @@ OUT = config.DATA_DIR / "findings"
 SCHEMA = Path(__file__).resolve().parents[2] / "sql" / "schema.sql"
 
 WORDS_SQL = """
-SELECT p.topic_id, p.words, m.party_short AS party, m.state, m.gender,
+SELECT p.topic_id, p.words, s.member_id, m.party_short AS party, m.state, m.gender,
        EXTRACT(YEAR FROM d.debate_date)::int AS year
 FROM passages p
 JOIN speeches s USING (speech_id)
@@ -65,7 +65,7 @@ def shares(df: pd.DataFrame, group: str, names: dict[int, str], min_words: int) 
     """Share of each group's words per topic, with lift against the whole House."""
     df = df.dropna(subset=[group])
     overall = df.groupby("topic_id")["words"].sum() / df["words"].sum()
-    g = df.groupby([group, "topic_id"])["words"].sum().rename("words").reset_index()
+    g = df.groupby([group, "topic_id"]).agg(words=("words", "sum"), mps=("member_id", "nunique")).reset_index()
     totals = g.groupby(group)["words"].transform("sum")
     g["share"] = g["words"] / totals
     g["lift"] = g["share"] / g["topic_id"].map(overall)
@@ -74,10 +74,14 @@ def shares(df: pd.DataFrame, group: str, names: dict[int, str], min_words: int) 
     return g[g["group_words"] >= min_words].sort_values([group, "lift"], ascending=[True, False])
 
 
-def distinctive(g: pd.DataFrame, group: str, n: int = 3, min_share: float = 0.01) -> dict[str, list]:
-    """Top n topics by lift per group, among topics that are at least min_share of its words."""
+def distinctive(g: pd.DataFrame, group: str, n: int = 3, min_share: float = 0.01,
+                 min_mps: int = 3) -> dict[str, list]:
+    """Top n topics by lift per group, among topics that are at least min_share of its words
+    and that at least min_mps different MPs of the group spoke on. Without the MP rule, one
+    prolific MP can make a whole party or state look obsessed with a niche topic."""
     out = {}
-    for key, sub in g[g["share"] >= min_share].groupby(group):
+    keep = (g["share"] >= min_share) & (g["mps"] >= min_mps)
+    for key, sub in g[keep].groupby(group):
         out[key] = [(r.topic, round(r.lift, 1), round(100 * r.share, 1)) for r in sub.nlargest(n, "lift").itertuples()]
     return out
 
@@ -97,7 +101,7 @@ def run(dsn: str = config.DATABASE_URL, parties: int = 8, min_words: int = 50_00
         applied = apply_names(conn)
         names = dict(conn.execute("SELECT topic_id, COALESCE(name, label) FROM topics").fetchall())
         df = pd.DataFrame(conn.execute(WORDS_SQL).fetchall(),
-                          columns=["topic_id", "words", "party", "state", "gender", "year"])
+                          columns=["topic_id", "words", "member_id", "party", "state", "gender", "year"])
         outlier_share = conn.execute(
             "SELECT COALESCE(AVG((topic_id = -1)::int), 0) FROM passages").fetchone()[0]
     log.info("Named %d topics; %s words of policy talk across %d passages", applied, f"{df.words.sum():,}", len(df))
@@ -120,7 +124,8 @@ def run(dsn: str = config.DATABASE_URL, parties: int = 8, min_words: int = 50_00
     lines = ["# Findings: 17th Lok Sabha (2019-2024)", "",
              f"Based on {df.words.sum():,} words of policy debate in {len(df):,} passages "
              "(outliers and procedural topics left out). Lift = a group's share of words on a topic "
-             "divided by the whole House's share.", ""]
+             "divided by the whole House's share. A topic is only reported for a group when at least "
+             "3 of the group's MPs spoke on it.", ""]
     lines += ["## What each party talks about more than others", ""]
     for p, items in distinctive(party, "party").items():
         lines.append(f"- **{p}**: " + "; ".join(f"{t} ({l}x, {s}% of its words)" for t, l, s in items))
