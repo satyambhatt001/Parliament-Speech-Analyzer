@@ -6,3 +6,5 @@ data/raw/
 data/pdfs/
 data/text/
 *.zip
+data/models/embeddings.npy
+data/models/passages.jsonl

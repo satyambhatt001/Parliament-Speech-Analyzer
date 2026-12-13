@@ -48,9 +48,33 @@ python -m src.ingest.fetch_texts data/raw/ls17_debates.jsonl --types bills --lim
 python -m src.db.load_speeches
 python -m src.ingest.fetch_texts data/raw/ls17_debates.jsonl --types bills              # then the rest
 
+# 8. Phase 4: topics across Hindi and English
+python -m src.nlp.topics embed     # passages + multilingual embeddings (cached in data/models/)
+python -m src.nlp.topics fit       # BERTopic -> topics, passages tables; charts in data/models/
+
 # Tests
 python -m pytest -q
 ```
+
+### Topics (Phase 4)
+
+More than half of the speech text is Hindi, so an English-only model would miss most of
+the debate. Speeches are cut into ~150-word passages (at most 12 per speech, spread across
+it, so a few very long speeches or OCR merges can't dominate) and embedded with
+`paraphrase-multilingual-MiniLM-L12-v2`, which places Hindi and English text on the same
+subject close together. BERTopic then clusters the passages (UMAP + HDBSCAN) and describes
+each cluster with c-TF-IDF.
+
+Three details that matter for Hindi:
+- BERTopic's default `language="english"` deletes every non-Latin character before counting
+  words; we set `language="multilingual"`.
+- scikit-learn's default token pattern splits Devanagari words at each vowel sign
+  ("सरकार" -> "सरक" + "र"); `src/nlp/textproc.py` tokenises Devanagari and Latin runs instead,
+  with Hindi, English and parliamentary-procedure stop words.
+- Topic labels take top words from both scripts, so neither language hides the other.
+
+Each speech gets the topic that most of its words fall in. `data/models/topic_words.html`
+and `topic_map.html` are interactive charts of the result.
 
 ### Speech text (Phase 3)
 
@@ -130,6 +154,11 @@ SELECT m.name, m.party_short, COUNT(*) AS speeches, SUM(s.word_count) AS words
 FROM speeches s JOIN members m USING (member_id)
 GROUP BY 1, 2 ORDER BY words DESC LIMIT 20;
 
+-- Topics each party talks about most (Phase 4)
+SELECT party_short, label, words FROM (
+  SELECT *, RANK() OVER (PARTITION BY party_short ORDER BY words DESC) r FROM topic_words_by_party) t
+WHERE r <= 3 AND party_short IN ('BJP','INC','DMK','AITC') ORDER BY party_short, words DESC;
+
 -- What Parliament spent its time on
 SELECT debate_type, COUNT(*) FROM debates GROUP BY 1 ORDER BY 2 DESC;
 
@@ -150,8 +179,10 @@ GROUP BY 1, 2 ORDER BY 1, 3 DESC;
 | `keywords`, `debate_keywords` | Subject tags from the Lok Sabha indexers |
 | `documents` | Downloaded PDFs |
 | `speeches` | One row per speech turn: speaker, MP, language, words, laid/translated flags, time, chair |
+| `topics`, `passages` | Topic of each ~150-word passage, and each topic's top words |
 | `member_activity` (view) | Per-MP participation summary |
 | `party_activity`, `state_topics` (views) | Participation per party; topics raised per state |
+| `topic_words_by_party` / `_by_year` / `_by_state` (views) | Words spoken on each topic |
 
 ## Roadmap
 
@@ -159,7 +190,8 @@ GROUP BY 1, 2 ORDER BY 1, 3 DESC;
 - [x] **Phase 2a:** official MP directory, name matching, party/state/constituency on every MP
 - [ ] **Phase 2b:** Airflow/Prefect DAG for incremental runs
 - [x] **Phase 3:** debate text download, bilingual speech splitting, speaker attribution
-- [ ] **Phase 4:** BERTopic topics, transformer sentiment, MP similarity map, "promise vs action" tracker
+- [x] **Phase 4a:** bilingual topic model (multilingual embeddings + BERTopic)
+- [ ] **Phase 4b:** sentiment/tone, MP similarity map, "promise vs action" tracker
 - [ ] **Phase 5:** Streamlit dashboard and write-up of key findings
 
 ## Notes

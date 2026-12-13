@@ -102,6 +102,22 @@ ALTER TABLE speeches ADD COLUMN IF NOT EXISTS match_method   TEXT;     -- consti
 ALTER TABLE speeches ADD COLUMN IF NOT EXISTS match_score    REAL;
 CREATE INDEX IF NOT EXISTS idx_speech_debate ON speeches (debate_id);
 
+-- Phase 4: topics found by BERTopic over ~150-word passages of speeches
+CREATE TABLE IF NOT EXISTS topics (
+    topic_id   INT PRIMARY KEY,      -- -1 = outliers (no clear topic)
+    label      TEXT,                 -- first top words; rename by hand once you've read them
+    top_words  TEXT[],
+    n_passages INT
+);
+CREATE TABLE IF NOT EXISTS passages (
+    speech_id BIGINT REFERENCES speeches(speech_id) ON DELETE CASCADE,
+    idx       SMALLINT,
+    words     INT,
+    topic_id  INT,
+    PRIMARY KEY (speech_id, idx)
+);
+CREATE INDEX IF NOT EXISTS idx_passage_topic ON passages (topic_id);
+
 CREATE INDEX IF NOT EXISTS idx_debates_date ON debates (debate_date);
 CREATE INDEX IF NOT EXISTS idx_debates_type ON debates (debate_type);
 CREATE INDEX IF NOT EXISTS idx_dm_member    ON debate_members (member_id);
@@ -143,3 +159,31 @@ JOIN debate_keywords dk USING (debate_id)
 JOIN keywords k USING (keyword_id)
 WHERE m.state IS NOT NULL
 GROUP BY m.state, k.term;
+
+-- Phase 4 views: who talks about what, and when (measured in words of speech).
+CREATE OR REPLACE VIEW topic_words_by_party AS
+SELECT m.party_short, t.topic_id, t.label, SUM(p.words) AS words
+FROM passages p
+JOIN speeches s USING (speech_id)
+JOIN members m USING (member_id)
+JOIN topics t ON t.topic_id = p.topic_id
+WHERE t.topic_id <> -1 AND m.party_short IS NOT NULL
+GROUP BY m.party_short, t.topic_id, t.label;
+
+CREATE OR REPLACE VIEW topic_words_by_year AS
+SELECT EXTRACT(YEAR FROM d.debate_date)::int AS year, t.topic_id, t.label, SUM(p.words) AS words
+FROM passages p
+JOIN speeches s USING (speech_id)
+JOIN debates d USING (debate_id)
+JOIN topics t ON t.topic_id = p.topic_id
+WHERE t.topic_id <> -1
+GROUP BY 1, t.topic_id, t.label;
+
+CREATE OR REPLACE VIEW topic_words_by_state AS
+SELECT m.state, t.topic_id, t.label, SUM(p.words) AS words
+FROM passages p
+JOIN speeches s USING (speech_id)
+JOIN members m USING (member_id)
+JOIN topics t ON t.topic_id = p.topic_id
+WHERE t.topic_id <> -1 AND m.state IS NOT NULL
+GROUP BY m.state, t.topic_id, t.label;

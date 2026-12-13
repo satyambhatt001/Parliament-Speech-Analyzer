@@ -4,9 +4,10 @@ python-dotenv>=1.0
 rapidfuzz>=3.6
 pytest>=8.0
 
-# Phase 3+ (install when you get there)
-# pdfplumber>=0.11
-# pandas>=2.2
-# bertopic>=0.16
-# transformers>=4.40
+# Phase 4: topic modelling (pulls in PyTorch; ~1-2 GB download)
+sentence-transformers>=3.0
+bertopic>=0.16
+plotly>=5.20
+
+# Phase 5 (install when you get there)
 # streamlit>=1.35
