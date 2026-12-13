@@ -1,4 +1,4 @@
-# Parliament Speech Analyser 🇮🇳
+# Parliament Speech Analyser 
 
 An end-to-end data project on Lok Sabha debates: **scrape → store → analyse → model → dashboard**.
 
