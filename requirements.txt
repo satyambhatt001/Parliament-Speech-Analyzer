@@ -9,5 +9,5 @@ sentence-transformers>=3.0
 bertopic>=0.16
 plotly>=5.20
 
-# Phase 5 (install when you get there)
-# streamlit>=1.35
+# Phase 5: dashboard
+streamlit>=1.50

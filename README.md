@@ -1,20 +1,80 @@
 # Parliament Speech Analyser 
 
-An end-to-end data project on Lok Sabha debates: **scrape → store → analyse → model → dashboard**.
+What did India's 17th Lok Sabha (2019-2024) actually talk about, who raised what, and how
+does it differ by party, state and gender? An end-to-end data project on the full text of
+parliamentary debates, in **Hindi and English**: **scrape → clean → store → match → model →
+dashboard**.
 
-Data comes from the public REST API behind the Parliament Digital Library
-(`elibrary.sansad.in`, a DSpace 7 server). Each debate record already carries the
-participating MPs, date, Lok Sabha and session number, debate type and subject keywords,
-so we get "who took part in what" without parsing a single PDF.
+## Headline findings
+
+Measured in words spoken, comparing each group with the House as a whole ("lift" = a group's
+share of its words on a topic ÷ the House's share; a topic only counts for a group when at
+least 3 of its MPs spoke on it):
+
+- **Andhra Pradesh's rival parties agree on one thing.** TDP and YSR Congress spend roughly
+  a fifth of their policy words on the Vizag steel plant and special category status for
+  Andhra, 7-8x the House average.
+- **Punjab's MPs raise drug abuse about 6.7x** as much as the House.
+- **Women MPs lead on women's reservation (~3x),** surrogacy, POCSO and abortion law; the
+  model found this without being told who is a woman.
+- **Congress stands out on unemployment (~3.5x)** and SC/ST scholarships; **Trinamool on
+  Jammu & Kashmir (~4x)** and the judiciary.
+- **More than half the words spoken are Hindi.** An English-only pipeline would have missed
+  most of the debate.
+
+Run `python -m src.analysis.findings` for the full, current list (`data/findings/summary.md`).
+
+## By the numbers
+
+| | |
+|---|---|
+| Debates indexed (17th Lok Sabha) | 13,280 |
+| Debates with full text processed | 987 (bills, Budget, Motion of Thanks, Rule 193) |
+| Speeches extracted | 28,731 |
+| Words of speech | 7+ million (~55% Hindi) |
+| Debate names linked to official MP records | 99.95% |
+| Speech words attributed to the right MP | 97.4% |
+| Topics found (bilingual BERTopic) | 54 |
+| Automated tests | 66 |
+
+**Stack:** Python, PostgreSQL, REST scraping (DSpace 7 API), rapidfuzz, sentence-transformers
+(`paraphrase-multilingual-MiniLM-L12-v2`), BERTopic (UMAP + HDBSCAN + c-TF-IDF), pandas,
+Plotly, Streamlit, pytest.
+
+## What made it hard (and interesting)
+
+- **Two name systems.** Debate records and the official member list spell MPs differently
+  (`A. Raja` / `Raja A`, `Saugata Roy` / `Sougata Ray`). A tiered matcher (exact → initials →
+  word subset → fuzzy, with initials that must not contradict) plus a reviewed alias file.
+- **Bilingual OCR text.** Speaker labels in two scripts, colons on their own lines, OCR
+  mangling `*श्री` into `+t`, 2024 PDFs that drop conjunct letters (`श्री` → `ी`). Each found
+  by checking output against real debates and turned into a test case.
+- **Hindi in standard NLP tools.** BERTopic's default deletes all non-Latin characters, and
+  scikit-learn's default tokenizer splits Devanagari words at every vowel sign. Both would
+  have silently thrown away half the corpus.
+- **Garbled text is judged per debate.** Broken Hindi comes from particular PDFs: ~280 debates
+  are clean and ~50 are clearly broken, with almost nothing in between, so the topic model
+  leaves out the Hindi passages of the broken ones instead of learning fake "topics".
+
+## Dashboard
+
+```bash
+streamlit run app.py
+```
+
+Overview (who spoke most, languages, biggest topics), a topic explorer (top words in both
+scripts, attention by year, top MPs, example speeches), a party-by-topic lift heatmap,
+state profiles and MP profiles.
 
 ## Architecture
 
 ```
-Sansad API ──► fetch_metadata.py ──► data/raw/*.jsonl ──► db/load.py ──► PostgreSQL
-     │                                                                     ▲
-     └──────► download_pdfs.py ──► data/pdfs/*.pdf ──► (Phase 3) speech extraction
-                                                              │
-                                     (Phase 4) BERTopic + sentiment ──► Streamlit dashboard
+Sansad eLibrary API ─► fetch_metadata ─► debates, MPs, keywords ─┐
+sansad.in MP directory ─► fetch_members ─► link_members ─────────┤
+Debate text (OCR) ─► fetch_texts ─► segment + attribute ─► speeches ─┤─► PostgreSQL
+                                     passages ─► multilingual embeddings ─► BERTopic ─┘
+                                                                     │
+                                         findings (lift by party/state/year/gender) ─► Streamlit
 ```
 
 ## Quick start
@@ -54,6 +114,9 @@ python -m src.nlp.topics fit       # BERTopic -> topics, passages tables; charts
 
 # 9. Findings: name the topics, compare parties, states, years, women and men MPs
 python -m src.analysis.findings    # writes data/findings/summary.md and CSVs
+
+# 10. Dashboard
+streamlit run app.py
 
 # Tests
 python -m pytest -q
@@ -202,7 +265,31 @@ GROUP BY 1, 2 ORDER BY 1, 3 DESC;
 - [x] **Phase 3:** debate text download, bilingual speech splitting, speaker attribution
 - [x] **Phase 4a:** bilingual topic model (multilingual embeddings + BERTopic)
 - [ ] **Phase 4b:** sentiment/tone, MP similarity map, "promise vs action" tracker
-- [ ] **Phase 5:** Streamlit dashboard and write-up of key findings
+- [x] **Phase 5:** Streamlit dashboard and write-up of key findings
+
+## Limitations
+
+- **Coverage:** full text is processed for the 987 substantive debates (bills, Budget, Motion
+  of Thanks, discussions), not the ~9,300 Special Mentions and Rule 377 items. Year-on-year
+  topic trends therefore mostly reflect the legislative agenda (which bills came up), not
+  shifting interest.
+- **OCR:** the text is OCR of printed debates; ~2.6% of passages are unreadable and ~1,800
+  Hindi passages from 45 garbled debates are left out of the topic model.
+- **Outliers:** 37% of passages fit no topic clearly and are not counted, by design: weak
+  matches would blur the real topics.
+- **Party and state** are taken from each MP's latest term in the official directory, so an MP
+  who changed party after 2024 shows the new one. Rajya Sabha ministers have no party here.
+- **Lift on small topics** can still be driven by a handful of MPs; it is a lead to check in
+  the speeches, not proof.
+
+## Future work
+
+- Download and model the Special Mentions and Rule 377 items: daily, MP-chosen issues that
+  give a fairer picture of trends and of each constituency's concerns.
+- Sentiment and tone (e.g. government vs opposition), with a model validated on Hindi.
+- A "promise vs action" tracker linking ministers' statements to later bills.
+- Earlier Lok Sabhas (the pipeline takes `--lok-sabha N`) for long-run comparisons.
+- Scheduled incremental runs (Prefect or Airflow) for the 18th Lok Sabha.
 
 ## Notes
 
