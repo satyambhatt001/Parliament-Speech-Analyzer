@@ -69,6 +69,14 @@ Overview (who spoke most, languages, biggest topics), a topic explorer (top word
 scripts, attention by year, top MPs, example speeches), a party-by-topic lift heatmap,
 state profiles and MP profiles.
 
+### Deploying the dashboard
+
+The live dashboard runs on Streamlit Community Cloud with the database on a hosted Postgres
+(Neon). `dashboard/streamlit_app.py` is the cloud entry point; `dashboard/requirements.txt`
+keeps the build light (no PyTorch/BERTopic). The app connects as `dashboard_reader`, a
+read-only role (`sql/dashboard_reader.sql`), and reads its connection string from Streamlit
+secrets as `DATABASE_URL`, so no password lives in the repo.
+
 ## Architecture
 
 ```

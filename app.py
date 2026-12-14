@@ -29,17 +29,35 @@ MIN_MPS = int(os.getenv("DASHBOARD_MIN_MPS", "3"))  # MPs needed before a group-
 MIN_WORDS = int(os.getenv("DASHBOARD_MIN_WORDS", "50000"))  # smallest party/state to compare
 
 
+def database_url() -> str:
+    """Streamlit Cloud keeps the hosted database address in its secrets; locally it comes
+    from .env / the DATABASE_URL environment variable via src.config."""
+    try:
+        if "DATABASE_URL" in st.secrets:
+            return st.secrets["DATABASE_URL"]
+    except Exception:  # no secrets file when running locally
+        pass
+    return config.DATABASE_URL
+
+
 @st.cache_resource
 def connection():
-    return psycopg.connect(config.DATABASE_URL, autocommit=True)
+    return psycopg.connect(database_url(), autocommit=True)
 
 
 @st.cache_data(ttl=3600)
 def q(sql: str, params: tuple = ()) -> pd.DataFrame:
-    with connection().cursor() as cur:
-        cur.execute(sql, params)
-        cols = [c.name for c in cur.description]
-        return pd.DataFrame(cur.fetchall(), columns=cols)
+    for attempt in (1, 2):
+        try:
+            with connection().cursor() as cur:
+                cur.execute(sql, params)
+                cols = [c.name for c in cur.description]
+                return pd.DataFrame(cur.fetchall(), columns=cols)
+        except psycopg.OperationalError:
+            # Hosted free databases suspend when idle and drop the connection: reconnect once.
+            connection.clear()
+            if attempt == 2:
+                raise
 
 
 def bar(df, x, y, title, colour=BLUE, hover=None, height=None, x_title=None):

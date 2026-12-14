@@ -1,0 +1,7 @@
+# Dashboard only (used by Streamlit Community Cloud). The full pipeline needs ../requirements.txt.
+streamlit>=1.50
+pandas>=2.2
+numpy>=1.26
+plotly>=5.20
+psycopg[binary]>=3.1
+python-dotenv>=1.0
