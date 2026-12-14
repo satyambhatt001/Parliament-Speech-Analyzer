@@ -5,6 +5,8 @@ does it differ by party, state and gender? An end-to-end data project on the ful
 parliamentary debates, in **Hindi and English**: **scrape → clean → store → match → model →
 dashboard**.
 
+**Live dashboard: [lok-sabha-speech-analyser.streamlit.app](https://lok-sabha-speech-analyser.streamlit.app/)**
+
 ## Headline findings
 
 Measured in words spoken, comparing each group with the House as a whole ("lift" = a group's
@@ -60,6 +62,8 @@ Plotly, Streamlit, pytest.
   leaves out the Hindi passages of the broken ones instead of learning fake "topics".
 
 ## Dashboard
+
+Live at **https://lok-sabha-speech-analyser.streamlit.app/** (no install needed). To run it locally:
 
 ```bash
 streamlit run app.py
