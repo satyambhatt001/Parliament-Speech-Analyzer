@@ -11,16 +11,19 @@ Measured in words spoken, comparing each group with the House as a whole ("lift"
 share of its words on a topic ÷ the House's share; a topic only counts for a group when at
 least 3 of its MPs spoke on it):
 
-- **Andhra Pradesh's rival parties agree on one thing.** TDP and YSR Congress spend roughly
-  a fifth of their policy words on the Vizag steel plant and special category status for
-  Andhra, 7-8x the House average.
-- **Punjab's MPs raise drug abuse about 6.7x** as much as the House.
-- **Women MPs lead on women's reservation (~3x),** surrogacy, POCSO and abortion law; the
-  model found this without being told who is a woman.
-- **Congress stands out on unemployment (~3.5x)** and SC/ST scholarships; **Trinamool on
-  Jammu & Kashmir (~4x)** and the judiciary.
-- **More than half the words spoken are Hindi.** An English-only pipeline would have missed
-  most of the debate.
+- **Punjab's MPs raise drug abuse about 10x** as much as the House: the strongest regional
+  signal in the data.
+- **Andhra Pradesh's rival parties agree on one thing.** TDP and YSR Congress each spend
+  nearly a fifth of their policy words on the Vizag steel plant and special category status
+  for Andhra, about 9x the House average.
+- **The Cauvery is Tamil Nadu's issue:** DMK raises river water disputes ~6x the House
+  average; Kerala, DMK and Congress MPs lead on fishermen and coasts (~3.5-4x).
+- **Opposition parties lead on fuel prices:** Trinamool and DMK talk about petrol and diesel
+  ~4x the House average.
+- **Women MPs lead on women's reservation (3.4x),** and on surrogacy, abortion and
+  transgender rights; the model found this without being told who is a woman.
+- **Much of the debate is in Hindi** (more than half the words in the full bill and Budget
+  debates). An English-only pipeline would have missed it.
 
 Run `python -m src.analysis.findings` for the full, current list (`data/findings/summary.md`).
 
@@ -29,12 +32,12 @@ Run `python -m src.analysis.findings` for the full, current list (`data/findings
 | | |
 |---|---|
 | Debates indexed (17th Lok Sabha) | 13,280 |
-| Debates with full text processed | 987 (bills, Budget, Motion of Thanks, Rule 193) |
-| Speeches extracted | 28,731 |
-| Words of speech | 7+ million (~55% Hindi) |
+| Debates with full text processed | 9,951 (987 full debates on bills, Budget, Motion of Thanks; ~9,000 Special Mentions and Rule 377 items) |
+| Speeches by MPs and ministers | 28,440 |
+| Words of speech | 9.9 million |
 | Debate names linked to official MP records | 99.95% |
-| Speech words attributed to the right MP | 97.4% |
-| Topics found (bilingual BERTopic) | 54 |
+| Speech words attributed to the right MP | 97.6% |
+| Topics found (bilingual BERTopic, 57,000 passages) | 52 |
 | Automated tests | 66 |
 
 **Stack:** Python, PostgreSQL, REST scraping (DSpace 7 API), rapidfuzz, sentence-transformers
@@ -269,13 +272,13 @@ GROUP BY 1, 2 ORDER BY 1, 3 DESC;
 
 ## Limitations
 
-- **Coverage:** full text is processed for the 987 substantive debates (bills, Budget, Motion
-  of Thanks, discussions), not the ~9,300 Special Mentions and Rule 377 items. Year-on-year
-  topic trends therefore mostly reflect the legislative agenda (which bills came up), not
-  shifting interest.
-- **OCR:** the text is OCR of printed debates; ~2.6% of passages are unreadable and ~1,800
-  Hindi passages from 45 garbled debates are left out of the topic model.
-- **Outliers:** 37% of passages fit no topic clearly and are not counted, by design: weak
+- **Coverage:** full text covers the substantive debates (bills, Budget, Motion of Thanks,
+  discussions) and the Special Mentions and Rule 377 items, but not Question Hour or Zero
+  Hour. Year-on-year topic trends are still pulled by the legislative agenda: women's
+  reservation "rises" in 2023 because that year's bill was debated at length.
+- **OCR:** the text is OCR of printed debates; unreadable passages, and Hindi passages from
+  debates whose PDFs garbled the script, are left out of the topic model.
+- **Outliers:** 43% of passages fit no topic clearly and are not counted, by design: weak
   matches would blur the real topics.
 - **Party and state** are taken from each MP's latest term in the official directory, so an MP
   who changed party after 2024 shows the new one. Rajya Sabha ministers have no party here.
@@ -284,8 +287,7 @@ GROUP BY 1, 2 ORDER BY 1, 3 DESC;
 
 ## Future work
 
-- Download and model the Special Mentions and Rule 377 items: daily, MP-chosen issues that
-  give a fairer picture of trends and of each constituency's concerns.
+- Add Question Hour (Part 1 of the record, `--questions`) to see what MPs ask ministers.
 - Sentiment and tone (e.g. government vs opposition), with a model validated on Hindi.
 - A "promise vs action" tracker linking ministers' statements to later bills.
 - Earlier Lok Sabhas (the pipeline takes `--lok-sabha N`) for long-run comparisons.

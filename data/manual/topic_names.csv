@@ -1,55 +1,53 @@
 topic_id,name,kind,check_words
-0,Railways,policy,railway|रेलवे|train
-1,Agriculture and farmers,policy,किसानों|कृषि|फसल
-2,Economy and fiscal policy,policy,gdp|fiscal|deficit
-3,Sports and Khelo India,policy,sports|खेल|खिलाड़ियों
-4,Tourism and heritage,policy,tourism|पर्यटन|heritage
-5,Water and rivers,policy,पानी|river|नदी
-6,Climate and energy,policy,climate|जलवायु|carbon
-7,Schools and education policy,policy,विश्वविद्यालय|शिक्षा नीति|schools
-8,Steel plants and special category status,policy,steel|special category|finance commission
-9,Women's reservation,policy,आरक्षण|women reservation|नारी शक्ति
-10,COVID-19 and vaccination,policy,vaccine|वैक्सीन|covid
-11,Names and thanks,procedural,राम|kumar|मोदी
-12,Hospitals and health care,policy,मेडिकल कॉलेज|अस्पताल|आयुष्मान
-13,Scheduled castes and tribes,policy,tribes|scheduled|castes
-14,Judiciary and high courts,policy,judges|judiciary|high court
-15,President's address,procedural,राष्ट्रपति|अभिभाषण|president
-16,Insolvency and bankruptcy,policy,insolvency|bankruptcy|creditors
-17,Sanskrit and languages,policy,sanskrit|संस्कृत|languages
-18,Taxes and chit funds (Hindi),policy,टैक्स|जीएसटी|चिट
-19,President's address (2),procedural,राष्ट्रपति|अभिभाषण|महामहिम
-20,Civil aviation,policy,aviation|airport|एयरपोर्ट
-21,Sexual offences and POCSO,policy,pocso|sexual|offences
-22,Supreme Court and justice,policy,सुप्रीम कोर्ट|न्याय|जज
-23,Medical education (NMC),policy,medical commission|nmc|medicine
-24,Wildlife and forests,policy,wildlife|forest|species
-25,Freedom struggle and history,policy,गांधी|jallianwala|नेहरू
-26,Drug abuse,policy,drug|ड्रग्स|नशे
-27,SC/ST scholarships and funds,policy,scholarship|sc|allocation
-28,Labour codes and wages,policy,wages|श्रम|code
-29,Shipping and maritime,policy,ship|piracy|recycling
-30,"Jammu, Kashmir and Ladakh",policy,ladakh|kashmir|jammu
-31,Abortion law (MTP),policy,pregnancy|termination|weeks
-32,Criminal investigation,policy,criminal|investigation|accused
-33,Bill procedure and committees,procedural,स्टैंडिंग कमेटी|इंट्रोड्यूस|बिल
-34,SPG and police security,policy,एसपीजी|पुलिस|सुरक्षा
-35,Elections and compulsory voting,policy,मतदान|voting|वोट
-36,Central universities and institutes,policy,university|institutes|national importance
-37,Terrorism and NIA,policy,terrorism|nia|आतंकवाद
-38,Doctors and medical councils,policy,डॉक्टर|हेल्थ|काउंसिल
-39,Self-help groups and rural credit,policy,स्वयं सहायता|ऋण|ग्रामीण
-40,Dam safety,policy,dam|dams|बांध
-41,Surrogacy,policy,surrogacy|surrogate|reproductive
-42,Right to Information,policy,rti|information commission|commissioners
-43,Dentists and dental education,policy,dentists|oral|teeth
-44,Workers and minimum wages (Hindi),policy,वर्कर्स|मिनिमम|वेज
-45,Amendment wording,procedural,page|line|substitute
-46,GST compensation,policy,gst|compensation|cess
-47,Religion and philosophy,policy,धर्म|ईश्वर|पुस्तक
-48,Unemployment,policy,unemployment|बेरोजगारी|unemployed
-49,Pharmaceutical education,policy,pharmaceutical|pharma|niper
-50,Consumer protection,policy,consumer|advertisements|misleading
-51,Inter-state water disputes,policy,tribunal|disputes|inter-state
-52,Weapons of mass destruction,policy,weapons|nuclear|proliferation
-53,Judges' salaries and pensions,policy,judges|pension|salaries
+0,Railways,policy,रेलवे|railways|train
+1,Hospitals and medical colleges,policy,मेडिकल|अस्पताल|hospital
+2,National highways and roads,policy,राजमार्ग|highway|सड़कों
+3,"Water, rivers and floods",policy,पानी|river|बाढ़
+4,Sports and Khelo India,policy,sports|खेल|khelo
+5,Tourism and heritage,policy,tourism|पर्यटन|heritage
+6,Climate and pollution,policy,climate|प्रदूषण|carbon
+7,Schools and education policy,policy,विद्यालय|शिक्षा नीति|छात्र
+8,PM-Kisan and farmers,policy,किसान सम्मान|खेती|फसल
+9,Elections and voting,policy,मतदान|वोट|वोटिंग
+10,Amendment wording,procedural,page|line|substitute
+11,Judiciary and high courts,policy,judges|judiciary|high court
+12,Names and history (mixed),procedural,राम|कुमार|अंग्रेजों
+13,Civil aviation and airports,policy,एयरपोर्ट|airport|aviation
+14,Women's reservation and empowerment,policy,आरक्षण|women reservation|नारी शक्ति
+15,Steel plants and special category status,policy,steel|special category|polavaram
+16,Scheduled castes and tribes,policy,scheduled tribes|castes|जनजाति
+17,"Jammu, Kashmir, Ladakh and freedom struggle",policy,जम्मू कश्मीर|लद्दाख|गांधी
+18,Drug abuse,policy,drugs|ड्रग्स|नशे
+19,President's address,procedural,अभिभाषण|महामहिम|राष्ट्रपति
+20,Sanskrit and languages,policy,संस्कृत|sanskrit|languages
+21,Budget presentation,policy,निर्मला सीतारमण|बजट|वित्त
+22,Crop insurance,policy,फसल बीमा|बीमा योजना|आय
+23,Criminal law and punishment,policy,punishment|offence|criminal
+24,Chit funds and deposits,policy,चिट फंड|निवेशकों|जमा
+25,"Surrogacy, abortion and transgender rights",policy,surrogacy|pregnancy|transgender
+26,Weapons of mass destruction,policy,weapons|nuclear|destruction
+27,"Paddy, MSP and crop subsidies",policy,rice|paddy|msp
+28,Wildlife and forests,policy,wildlife|forest|species
+29,"Economy: GDP, deficit, inflation",policy,fiscal deficit|inflation|gdp
+30,Shipping and maritime,policy,ship|recycling|maritime
+31,Aadhaar and data privacy,policy,aadhaar|privacy|data protection
+32,Arbitration and tribunals,policy,arbitration|tribunal|disputes
+33,Kendriya Vidyalayas and central universities,policy,kendriya vidyalaya|eklavya|central university
+34,Labour codes and wages,policy,minimum wages|श्रम|wage
+35,Workers and minimum wages (Hindi),policy,वर्कर्स|मिनिमम|वेजेज़
+36,Passports and post offices,policy,पासपोर्ट|post offices|पोस्ट ऑफिस
+37,Fishermen and coasts,policy,fishermen|fishing|coastal
+38,Supplementary demands for grants,policy,supplementary|batch|cash outgo
+39,Sexual offences and POCSO,policy,sexual|juvenile|rape
+40,Self-help groups and Mudra loans,policy,स्वयं सहायता|मुद्रा|ऋण
+41,Banking and financial services,policy,financing|financial services|banks
+42,Pensions and pensioners,policy,pension|pensioners|retirement
+43,Petrol and diesel prices,policy,petrol|diesel|excise
+44,Dam safety,policy,dam safety|dams|regulation
+45,SC/ST scholarships,policy,scholarship|sc|minority
+46,Cauvery and river water disputes,policy,cauvery|tribunal|award
+47,PM Awas housing,policy,आवास योजना|मकान|घरों
+48,GST and GST compensation,policy,gst council|gst compensation|cess
+49,Dentists and dental education,policy,dentists|dental|oral
+50,Right to Information,policy,rti|information commission|commissioners
+51,Compulsory voting,policy,compulsory voting|voter|vote
